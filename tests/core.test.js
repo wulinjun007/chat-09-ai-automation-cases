@@ -22,4 +22,10 @@ t("CSV 有 BOM、表头和 29 行", () => { const s = C.toCSV(CASES); assert.ok(
 t("CSV 转义逗号和引号", () => { const s = C.toCSV([{ id: "X", org: 'a,"b"', dom: "客服", ev: {} }]); assert.ok(s.includes('"a,""b"""')); });
 t("复现计划含三条出口和未核验声明", () => { const p = C.plan(CASES[0], 7); ["正常", "超时", "人工退回", "未独立核验", "第 7 天"].forEach(k => assert.ok(p.includes(k), k)); });
 t("复现计划列出缺的证据", () => { const p = C.plan(CASES.find(c => c.id === "C08")); assert.ok(p.includes("有前后基线")); });
+// 仓库数据检查
+const { REPOS } = require("../lib/repos.js");
+t("仓库数为 18", () => assert.strictEqual(REPOS.length, 18));
+t("仓库总分等于四项之和，且不超过 100", () => REPOS.forEach(r => { const sum = Object.values(r.scores).reduce((a, b) => a + b, 0); assert.strictEqual(sum, r.total, r.full); assert.ok(r.total <= 100, r.full); }));
+t("仓库排名为 1–18 且不重复", () => assert.deepStrictEqual(REPOS.map(r => r.rank).sort((a, b) => a - b), Array.from({ length: 18 }, (_, i) => i + 1)));
+t("仓库字段完整（链接、头像、许可、定位、Star）", () => REPOS.forEach(r => { assert.ok(r.url.startsWith("https://github.com/"), r.full); assert.ok(r.avatar && r.license && r.purpose && r.category, r.full); assert.ok(r.stars > 0, r.full); assert.ok(r.scores.fit <= 40 && r.scores.collab <= 30 && r.scores.trace <= 20 && r.scores.lic <= 10, r.full); }));
 console.log("\n" + pass + " passed, " + fail + " failed"); if (fail) process.exit(1);
