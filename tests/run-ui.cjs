@@ -13,6 +13,7 @@ const MIME = {
   ".jpeg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".md": "text/markdown; charset=utf-8"
 };
 
+const SITE_URL = process.env.SITE_URL || "";
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
@@ -26,15 +27,18 @@ const server = http.createServer((req, res) => {
 });
 
 (async () => {
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  const port = server.address().port;
+  let baseUrl = SITE_URL;
+  if (!baseUrl) {
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    baseUrl = `http://127.0.0.1:${server.address().port}`;
+  }
   const browser = await chromium.launch();
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push("console: " + m.text()); });
-  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
+  await page.goto(baseUrl.replace(/\/$/, "") + "/", { waitUntil: "domcontentloaded" });
 
   const mod = await import(pathToFileURL(path.join(__dirname, "ui.interact.mjs")).href);
   let result = { pass: 0, fail: 0, log: [] };

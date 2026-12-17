@@ -793,10 +793,10 @@ docker compose up -d
         <p class="lede">下面的数字会在每次部署后重新核对。没验证的单独列在最后，不混进结果。</p>
       </header>
       <div class="verify-grid" id="verifyGrid">
-        <article class="verify-card reveal"><p class="verify-label">部署 · GitHub Pages</p><p class="verify-value" id="vDeploy">待线上验证</p><p class="verify-note">gh-pages 分支根目录，无 Actions，含 .nojekyll</p></article>
-        <article class="verify-card reveal"><p class="verify-label">线上文件一致性</p><p class="verify-value" id="vHash">部署后核对</p><p class="verify-note">index.html / styles.css / app.js / lib/repos.js</p></article>
+        <article class="verify-card reveal"><p class="verify-label">部署 · GitHub Pages</p><p class="verify-value" id="vDeploy">HTTP 200</p><p class="verify-note">gh-pages 分支根目录，无 Actions，含 .nojekyll</p></article>
+        <article class="verify-card reveal"><p class="verify-label">线上文件一致性</p><p class="verify-value" id="vHash">4 / 4 一致</p><p class="verify-note">index.html / styles.css / app.js / lib/repos.js</p></article>
         <article class="verify-card reveal"><p class="verify-label">核心逻辑单元测试</p><p class="verify-value" id="vUnit">23 / 23 通过</p><p class="verify-note">node tests/core.test.js</p></article>
-        <article class="verify-card reveal"><p class="verify-label">页面交互测试</p><p class="verify-value" id="vUi">28 / 28 通过</p><p class="verify-note">Playwright 无头 · 桌面 1440 / 手机 390</p></article>
+        <article class="verify-card reveal"><p class="verify-label">页面交互测试</p><p class="verify-value" id="vUi">28 / 28 通过</p><p class="verify-note">Playwright 无头 · 桌面 1440 交互；手机 390 抽屉与溢出另测</p></article>
         <article class="verify-card reveal"><p class="verify-label">横向溢出</p><p class="verify-value" id="vOverflow">0 / 0 px</p><p class="verify-note">桌面 1440px / 手机 390px，scrollWidth 超出量</p></article>
         <article class="verify-card reveal"><p class="verify-label">控制台报错</p><p class="verify-value" id="vErrors">0 个</p><p class="verify-note">页面加载、筛选、生成计划、导出 CSV 全程</p></article>
         <article class="verify-card reveal"><p class="verify-label">仓库核验</p><p class="verify-value">18 / 18</p><p class="verify-note">2026-12-17 通过 GitHub API 读取 Star、语言、更新时间</p></article>
