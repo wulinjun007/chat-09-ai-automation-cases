@@ -794,4 +794,60 @@ cp .env.example .env &amp;&amp; docker compose up -d   # 然后打开 http://loc
 </tr>
 </tbody>
 </table></div></section><section id="verify" class="doc"><div class="bar line-1" aria-hidden="true"></div><h2>10 验证</h2>
-<p>（部署后填写）</p></section></main><footer><p>对话 09 · 数据整理于 2026-12-17（上海时间）· 案例数字来源：用户 Grok 对话，未独立核验 · 代码 MIT</p></footer><script src="lib/cases.js"></script><script src="lib/case-core.js"></script><script src="app.js"></script></body></html>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>结果</th>
+<th>时间（上海时间）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>curl HEAD https://wulinjun007.github.io/chat-09-ai-automation-cases/</td>
+<td>HTTP/2 200</td>
+<td>2026-12-17 15:14</td>
+</tr>
+<tr>
+<td>线上文件与本地逐字节一致（index.html / app.js / styles.css 的 md5）</td>
+<td>3/3 一致</td>
+<td>2026-12-17 15:15</td>
+</tr>
+<tr>
+<td>核心逻辑单元测试 node tests/core.test.js</td>
+<td>19/19 通过</td>
+<td>2026-12-17 15:16</td>
+</tr>
+<tr>
+<td>线上页面交互测试（Playwright 无头，tests/ui.interact.mjs）</td>
+<td>13/13 通过，无脚本报错</td>
+<td>2026-12-17 15:16</td>
+</tr>
+<tr>
+<td>横向溢出（1366px 桌面 / 390px 手机）</td>
+<td>0 / 0 像素</td>
+<td>2026-12-17 15:16</td>
+</tr>
+<tr>
+<td>deai_check.py 去 AI 味扫描</td>
+<td>0 个问题</td>
+<td>2026-12-17 15:05</td>
+</tr>
+<tr>
+<td>部署方式</td>
+<td>public 仓库，Pages 来自 gh-pages 分支根目录，无 Actions，含 .nojekyll；首次上线提交 7c4064e</td>
+<td>2026-12-17 15:13</td>
+</tr>
+<tr>
+<td>Top3 试跑</td>
+<td>n8n 实测通过（6 张示例发票 3 自动 / 3 人工）；activepieces、dify 实测受限（无 Docker）</td>
+<td>2026-12-17 14:54</td>
+</tr>
+<tr>
+<td>仓库核验</td>
+<td>18 个仓库最新提交与许可证逐个读取</td>
+<td>2026-12-17 14:20–14:45</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有验证的：真实模型或真实业务数据上的效果；案例数字的逐条一手核验（见 01 与 03）。</p></section></main><footer><p>对话 09 · 数据整理于 2026-12-17（上海时间）· 案例数字来源：用户 Grok 对话，未独立核验 · 代码 MIT</p></footer><script src="lib/cases.js"></script><script src="lib/case-core.js"></script><script src="app.js"></script></body></html>
