@@ -1,0 +1,144 @@
+{
+ "name": "chat09-invoice-exception-route",
+ "nodes": [
+  {
+   "parameters": {},
+   "name": "Start",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "id": "a1"
+  },
+  {
+   "parameters": {
+    "jsCode": "const inv=[{id:'INV-01',po:100,recv:100,amt:100},{id:'INV-02',po:200,recv:200,amt:212},{id:'INV-03',po:50,recv:40,amt:50},{id:'INV-04',po:80,recv:80,amt:80},{id:'INV-05',po:300,recv:300,amt:null},{id:'INV-06',po:120,recv:120,amt:121}];\nreturn inv.map(j=>({json:j}));"
+   },
+   "name": "SampleInvoices",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    200,
+    0
+   ],
+   "id": "a2"
+  },
+  {
+   "parameters": {
+    "jsCode": "return $input.all().map(i=>{const j=i.json;let reason='';if(j.amt==null)reason='金额缺失';else if(j.recv!==j.po)reason='收货数量与PO不符';else if(Math.abs(j.amt-j.po)/j.po>0.02)reason='金额偏差>2%';return {json:{...j,ok:reason==='',reason}};});"
+   },
+   "name": "ThreeWayMatch",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    400,
+    0
+   ],
+   "id": "a3"
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "boolean": [
+      {
+       "value1": "={{$json.ok}}",
+       "value2": true
+      }
+     ]
+    }
+   },
+   "name": "OK?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 1,
+   "position": [
+    600,
+    0
+   ],
+   "id": "a4"
+  },
+  {
+   "parameters": {
+    "jsCode": "return $input.all().map(i=>({json:{...i.json,route:'自动过账'}}));"
+   },
+   "name": "AutoPost",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    800,
+    -100
+   ],
+   "id": "a5"
+  },
+  {
+   "parameters": {
+    "jsCode": "return $input.all().map(i=>({json:{...i.json,route:'人工例外队列'}}));"
+   },
+   "name": "HumanQueue",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    800,
+    100
+   ],
+   "id": "a6"
+  }
+ ],
+ "connections": {
+  "Start": {
+   "main": [
+    [
+     {
+      "node": "SampleInvoices",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "SampleInvoices": {
+   "main": [
+    [
+     {
+      "node": "ThreeWayMatch",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "ThreeWayMatch": {
+   "main": [
+    [
+     {
+      "node": "OK?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OK?": {
+   "main": [
+    [
+     {
+      "node": "AutoPost",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "HumanQueue",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {},
+ "id": "chat09wf"
+}

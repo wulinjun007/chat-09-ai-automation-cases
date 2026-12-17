@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" font-family="PingFang SC, Noto Sans SC, Helvetica, Arial, sans-serif" role="img" aria-label="n8n-io/n8n 评分卡">
+<rect width="360" height="260" fill="#f7f4ee"/><rect x="0" y="0" width="8" height="260" fill="#e2231a"/>
+<text x="20" y="34" font-size="13" fill="#6b665c">#01 · 实测通过</text>
+<text x="20" y="62" font-size="18" font-weight="700" fill="#1d1d1b">n8n-io/n8n</text>
+<text x="20" y="92" font-size="13" fill="#1d1d1b">低代码流程编排，IF 分支和错误工作流可以把</text><text x="20" y="110" font-size="13" fill="#1d1d1b">异常单独送去人工队列</text>
+<text x="20" y="162" font-size="12" fill="#6b665c">适配</text><rect x="90" y="150" width="200" height="14" fill="#e3ddd1"/><rect x="90" y="150" width="180" height="14" fill="#e2231a"/><text x="300" y="162" font-size="12" fill="#1d1d1b">36/40</text><text x="20" y="184" font-size="12" fill="#6b665c">协同</text><rect x="90" y="172" width="200" height="14" fill="#e3ddd1"/><rect x="90" y="172" width="180" height="14" fill="#e2231a"/><text x="300" y="184" font-size="12" fill="#1d1d1b">27/30</text><text x="20" y="206" font-size="12" fill="#6b665c">追踪恢复</text><rect x="90" y="194" width="200" height="14" fill="#e3ddd1"/><rect x="90" y="194" width="180" height="14" fill="#e2231a"/><text x="300" y="206" font-size="12" fill="#1d1d1b">18/20</text><text x="20" y="228" font-size="12" fill="#6b665c">维护许可</text><rect x="90" y="216" width="200" height="14" fill="#e3ddd1"/><rect x="90" y="216" width="120" height="14" fill="#e2231a"/><text x="300" y="228" font-size="12" fill="#1d1d1b">6/10</text>
+<text x="340" y="62" font-size="30" font-weight="700" text-anchor="end" fill="#e2231a">87</text>
+<text x="20" y="250" font-size="11" fill="#6b665c">Sustainable Use License（非 OSI，限制转售托管） · 最新提交 026fa46 · 2026-12-17 10:50 上海时间</text>
+</svg>

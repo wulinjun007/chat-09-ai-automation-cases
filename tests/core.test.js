@@ -1,0 +1,25 @@
+// node tests/core.test.js
+const assert = require("assert");
+const C = require("../lib/case-core.js");
+const { CASES } = require("../lib/cases.js");
+let pass = 0, fail = 0; const t = (n, f) => { try { f(); pass++; console.log("ok -", n); } catch (e) { fail++; console.log("FAIL -", n, e.message); } };
+t("案例数为 29", () => assert.strictEqual(CASES.length, 29));
+t("编号不重复", () => assert.strictEqual(new Set(CASES.map(c => c.id)).size, CASES.length));
+t("每条都有 6 项证据字段", () => CASES.forEach(c => ["b","p","n","i","f","h","q"].forEach(k => assert.ok(k in c.ev, c.id + k))));
+t("权重合计 100", () => assert.strictEqual(Object.values(C.W).reduce((a, b) => a + b, 0), 100));
+t("满分 100 为 A", () => { const g = C.grade({b:1,p:1,n:1,i:1,f:1,h:1,q:1}); assert.strictEqual(g.s, 100); assert.strictEqual(g.g, "A"); });
+t("空证据为 D", () => assert.strictEqual(C.grade({}).g, "D"));
+t("等级边界 70/45/25", () => { assert.strictEqual(C.grade({b:1,i:1,h:1,p:1,f:1}).s, 75); assert.strictEqual(C.grade({b:1,i:1,h:1,p:1,f:1}).g, "A"); assert.strictEqual(C.grade({b:1,i:1,q:1}).g, "B"); assert.strictEqual(C.grade({i:1,f:1}).g, "C"); assert.strictEqual(C.grade({b:1}).g, "D"); });
+t("有数字的非宣传案例不被当成宣传", () => CASES.filter(c => c.dom !== "宣传").forEach(c => assert.ok(!C.isPromo(c), c.id)));
+t("C02 有量化结果，不再落到 D", () => assert.notStrictEqual(C.grade(CASES.find(c => c.id === "C02").ev).g, "D"));
+t("宣传类全部判为宣传", () => CASES.filter(c => c.dom === "宣传").forEach(c => assert.ok(C.isPromo(c))));
+t("隐藏宣传后剩 26 条且不含宣传", () => { const r = C.filter(CASES, { hidePromo: true }); assert.strictEqual(r.length, 26); r.forEach(c => assert.notStrictEqual(c.dom, "宣传")); });
+t("按领域筛选", () => assert.ok(C.filter(CASES, { dom: ["财务"] }).every(c => c.dom === "财务")));
+t("关键词多词同时命中", () => { const r = C.filter(CASES, { kw: "发票 人工" }); assert.ok(r.length >= 1); r.forEach(c => assert.ok(JSON.stringify(c).includes("发票"))); });
+t("默认按证据分降序", () => { const r = C.filter(CASES, {}); for (let i = 1; i < r.length; i++) assert.ok(C.score(r[i-1].ev) >= C.score(r[i].ev)); });
+t("按复现度排序时 高 在前", () => { const r = C.filter(CASES, { sort: "rep" }); assert.strictEqual(r[0].rep, "高"); });
+t("CSV 有 BOM、表头和 29 行", () => { const s = C.toCSV(CASES); assert.ok(s.startsWith("\ufeff编号")); assert.strictEqual(s.trim().split("\n").length, 30); });
+t("CSV 转义逗号和引号", () => { const s = C.toCSV([{ id: "X", org: 'a,"b"', dom: "客服", ev: {} }]); assert.ok(s.includes('"a,""b"""')); });
+t("复现计划含三条出口和未核验声明", () => { const p = C.plan(CASES[0], 7); ["正常", "超时", "人工退回", "未独立核验", "第 7 天"].forEach(k => assert.ok(p.includes(k), k)); });
+t("复现计划列出缺的证据", () => { const p = C.plan(CASES.find(c => c.id === "C08")); assert.ok(p.includes("有前后基线")); });
+console.log("\n" + pass + " passed, " + fail + " failed"); if (fail) process.exit(1);

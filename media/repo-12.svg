@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" font-family="PingFang SC, Noto Sans SC, Helvetica, Arial, sans-serif" role="img" aria-label="Mintplex-Labs/anything-llm 评分卡">
+<rect width="360" height="260" fill="#f7f4ee"/><rect x="0" y="0" width="8" height="260" fill="#ffd400"/>
+<text x="20" y="34" font-size="13" fill="#6b665c">#12 · 源码或文档可见</text>
+<text x="20" y="62" font-size="18" font-weight="700" fill="#1d1d1b">Mintplex-Labs/anything-llm</text>
+<text x="20" y="92" font-size="13" fill="#1d1d1b">桌面/自托管知识库问答，个人可直接装</text>
+<text x="20" y="162" font-size="12" fill="#6b665c">适配</text><rect x="90" y="150" width="200" height="14" fill="#e3ddd1"/><rect x="90" y="150" width="145" height="14" fill="#e2231a"/><text x="300" y="162" font-size="12" fill="#1d1d1b">29/40</text><text x="20" y="184" font-size="12" fill="#6b665c">协同</text><rect x="90" y="172" width="200" height="14" fill="#e3ddd1"/><rect x="90" y="172" width="120" height="14" fill="#e2231a"/><text x="300" y="184" font-size="12" fill="#1d1d1b">18/30</text><text x="20" y="206" font-size="12" fill="#6b665c">追踪恢复</text><rect x="90" y="194" width="200" height="14" fill="#e3ddd1"/><rect x="90" y="194" width="100" height="14" fill="#e2231a"/><text x="300" y="206" font-size="12" fill="#1d1d1b">10/20</text><text x="20" y="228" font-size="12" fill="#6b665c">维护许可</text><rect x="90" y="216" width="200" height="14" fill="#e3ddd1"/><rect x="90" y="216" width="180" height="14" fill="#e2231a"/><text x="300" y="228" font-size="12" fill="#1d1d1b">9/10</text>
+<text x="340" y="62" font-size="30" font-weight="700" text-anchor="end" fill="#e2231a">66</text>
+<text x="20" y="250" font-size="11" fill="#6b665c">MIT · 最新提交 fe7f7d8 · 2026-12-17 05:00 上海时间</text>
+</svg>

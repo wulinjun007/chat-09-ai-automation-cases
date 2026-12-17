@@ -1,0 +1,63 @@
+{
+ "status": "success",
+ "n8n_version": "2.50.14",
+ "startedAt": "2026-12-17T06:54:23.377Z",
+ "auto": [
+  {
+   "id": "INV-01",
+   "po": 100,
+   "recv": 100,
+   "amt": 100,
+   "ok": true,
+   "reason": "",
+   "route": "自动过账"
+  },
+  {
+   "id": "INV-04",
+   "po": 80,
+   "recv": 80,
+   "amt": 80,
+   "ok": true,
+   "reason": "",
+   "route": "自动过账"
+  },
+  {
+   "id": "INV-06",
+   "po": 120,
+   "recv": 120,
+   "amt": 121,
+   "ok": true,
+   "reason": "",
+   "route": "自动过账"
+  }
+ ],
+ "human": [
+  {
+   "id": "INV-02",
+   "po": 200,
+   "recv": 200,
+   "amt": 212,
+   "ok": false,
+   "reason": "金额偏差>2%",
+   "route": "人工例外队列"
+  },
+  {
+   "id": "INV-03",
+   "po": 50,
+   "recv": 40,
+   "amt": 50,
+   "ok": false,
+   "reason": "收货数量与PO不符",
+   "route": "人工例外队列"
+  },
+  {
+   "id": "INV-05",
+   "po": 300,
+   "recv": 300,
+   "amt": null,
+   "ok": false,
+   "reason": "金额缺失",
+   "route": "人工例外队列"
+  }
+ ]
+}
